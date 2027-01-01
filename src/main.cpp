@@ -1,10 +1,9 @@
-#include "token.hpp"
+#include "lexer.hpp"
 #include <iostream>
 #include <string>
 
 int main() {
     std::string line;
-
     std::cout << "Mini Interpreter REPL (type 'exit' to quit)\n";
 
     while (true) {
@@ -17,8 +16,13 @@ int main() {
             continue;
         }
 
-        // Step 1: Pass `line` to your Lexer here.
-        std::cout << line << '\n';
+        Lexer lexer(line);
+        std::vector<Token> tokens = lexer.tokenize();
+
+        for (const Token& token : tokens) {
+            std::cout << "[" << token.value << "] ";
+        }
+        std::cout << '\n';
     }
 
     return 0;
